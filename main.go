@@ -138,6 +138,10 @@ func checkUrl(url string, ch chan<-string){
 		Timeout : 2* time.Second,
 
 	}
+	
+	// make a GET request to the url
+	// if the request fails, send a message to the channel indicating the url is down
+	// if the request is successful, send a message to the channel indicating the url is up
 
 	resp, err := client.Get(url)
 	if err != nil {
